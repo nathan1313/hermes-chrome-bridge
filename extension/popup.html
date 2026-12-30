@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Hermes Chrome Bridge</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Hermes Bridge</h1>
+    <span id="dot" class="dot dot-off" title="disconnected"></span>
+  </header>
+
+  <section id="status">
+    <p id="state">disconnected</p>
+    <p id="tab"></p>
+  </section>
+
+  <section id="perm" hidden>
+    <h2>Search history &amp; bookmarks</h2>
+    <p class="hint">Optional. Lets agents search your history and bookmarks. Chrome asks once.</p>
+    <button id="allow">Allow history &amp; bookmarks search</button>
+  </section>
+
+  <section id="tabs">
+    <h2>Open tabs</h2>
+    <ul id="tab-list"></ul>
+  </section>
+
+  <footer>
+    <p class="hint">
+      Start the relay with <code>python3 relay/server.py</code> in the project directory.
+    </p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

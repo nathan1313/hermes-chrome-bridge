@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-chrome-bridge"
+version = "0.7.0"
+description = "Drive your own Chrome (logins and all) from agents: a local relay, a Python client, and an MCP server."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["websockets>=13"]
+license = { text = "MIT" }
+authors = [{ name = "Nathan Roth" }]
+
+[project.optional-dependencies]
+pdf = ["pypdf"]     # better PDF text than the built-in extractor (or install poppler)
+gif = ["pillow"]    # trail.gif for recordings
+
+[project.scripts]
+hermes-bridge = "relay.__main__:main"
+hermes-bridge-mcp = "relay.mcp_server:main"
+
+[tool.setuptools]
+packages = ["relay"]
+
+[tool.setuptools.package-data]
+relay = ["sites/*/*.js"]
