@@ -6,21 +6,14 @@ all your saved logins, cookies, and 1Password autofill. Think of it as
 a much smaller "Claude in Chrome" you can install in one minute and
 own end-to-end.
 
-The architecture is two pieces:
+The architecture is two local pieces talking over loopback (`127.0.0.1:9333`):
 
-```
-┌──────────────────────┐         ┌────────────────────┐
-│  Chrome (yours)      │         │  Hermes agent       │
-│  ┌────────────────┐  │         │                    │
-│  │ Extension SW   │  │  WS 1   │  ┌──────────────┐  │
-│  │ background.js  │◄─┼─────────┼──┤ Bridge()     │  │
-│  └───────▲────────┘  │ :9333   │  │  client.py   │  │
-│          │ CDP       │         │  └──────────────┘  │
-│  ┌───────┴────────┐  │         │                    │
-│  │  your tabs     │  │         │  python3 …        │
-│  │  + your logins │  │         │                    │
-│  └────────────────┘  │         └────────────────────┘
-└──────────────────────┘
+```mermaid
+flowchart LR
+    AGENT["MCP Host or Python Client (Bridge / mcp_server.py)"] <-->|"WebSocket ws://127.0.0.1:9333"| RELAY["Local Relay Server (relay/server.py)"]
+    RELAY <-->|"WebSocket + App Keepalive"| EXT["Chrome MV3 Extension (background.js)"]
+    EXT <-->|"chrome.debugger (CDP)"| TABS["Real Chrome Tabs (Logins, Cookies, 1Password)"]
+    RELAY --> TOOLS["Site Adapters & Pure-Python PDF Extractor"]
 ```
 
 The extension attaches to Chrome's DevTools Protocol to read and click
